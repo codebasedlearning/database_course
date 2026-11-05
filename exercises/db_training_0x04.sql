@@ -1,4 +1,4 @@
--- (C) 2025 A.Voß, a.voss@fh-aachen.de, info@codebasedlearning.dev
+-- (C) A.Voß, a.voss@fh-aachen.de, info@codebasedlearning.dev
 
 -- SQL-Commands Unit 0x04
 
@@ -57,10 +57,15 @@ WHERE E.salary = Stats.min;
 SELECT E.name, E.salary FROM hr_employee E
 WHERE E.salary IN (5000,12000,18000);
 
+SELECT employee_id, min(salary) FROM hr_employee
+    GROUP BY employee_id;
+
+SELECT min(salary) FROM hr_employee X
+    WHERE X.employee_id = 5;
+
 -- group-functions with IN
 -- Caution, typical mistake: this is NOT "the employees with the lowest salary in
--- their team". IN compares with the minimum of ANY team, e.g. Leon (70000, team Ben)
--- is listed because 70000 is the minimum of team Emma.
+-- their team". Here IN compares with the minimum of ANY team.
 SELECT E.name, E.salary, E.employee_id FROM hr_employee E
 WHERE E.salary IN (
     SELECT min(salary) FROM hr_employee
@@ -75,7 +80,6 @@ WHERE E.salary = (
 );
 
 -- ANY
-
 -- all products from category 4 (milk products)
 SELECT name, price FROM shop_product WHERE category_id=4;
 
